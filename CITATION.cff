@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Bow Draw: where the carries of the central binomial coefficients catch up with the number of rows"
-version: "1.0"
-date-released: "2026-11-23"
-doi: "10.5281/zenodo.24451375"
+version: "1.1"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24902210"
 authors:
   - given-names: "James"
     family-names: "Augustus"
@@ -18,7 +18,7 @@ abstract: >-
   depends only on b modulo 6; for even b, n(b) = b³ + b² + b − 2. For a prime p, n(p) is the point
   from which p^n divides the product of the central binomial coefficients C(1, 0)·C(2, 1)···C(n, ⌊n/2⌋).
   For every odd base and for b = 2 the existence, the location and the uniqueness are proved by hand;
-  for even b ≥ 4 the existence is a computer-assisted proof and the uniqueness is measured for b < 2000.
+  for even b ≥ 4 they are proved by hand in a companion note added in version 1.1.
   The package contains the paper in English and Turkish, the companion text FactorX, all programs
   (Python, C, Vulkan) with their raw output, checks over the 51 Mersenne primes up to 2^136279841 − 1,
   and a teaching demo.

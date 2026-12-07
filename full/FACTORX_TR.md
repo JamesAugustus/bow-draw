@@ -4,7 +4,7 @@ James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7
 
 Sayıların evren dili ve asıl örneği: Bow Draw
 
-Sürüm 1.0, 23 Kasım 2026 · DOI [10.5281/zenodo.24451375](https://doi.org/10.5281/zenodo.24451375)
+Sürüm 1.1, 6 Aralık 2026 · DOI [10.5281/zenodo.24902210](https://doi.org/10.5281/zenodo.24902210)
 
 ## Öz
 
@@ -12,7 +12,7 @@ FactorX, sayıları üç durumla anlatan bir dildir: hiçlik (0), varlık (1) ve
 
 Asıl örnek Bow Draw'dır. b evreninde Pascal üçgeninin her k ≥ 1 satırı için ⌊k/2⌋ ile ⌈k/2⌉ yarıları toplanır ve eldeler sayılır. E_b(n), 1'den n'ye kadar satırlardaki eldelerin toplamıdır. b bir p asalı olduğunda Kummer'in teoremine göre E_p(n), c(k) = C(k, ⌊k/2⌋) merkez binom katsayılarının c(1)·c(2)···c(n) çarpımında p'nin üssüdür. E_b(n) − n farkı önce iner, b³ civarında en dibe varır, sonra yükselir ve sıfırı keser (b ≥ 4 çift tabanlarda bu biçim ölçülmüştür, kanıtlanmamıştır). Kesişme noktasına Bow Draw noktası diyorum ve onu n(b) ile gösteriyorum. Bu nokta yalnız b'nin 6'ya göre kalanına bağlı bir formülle tam olarak verilir. Örneğin her çift b için n(b) = b³ + b² + b − 2'dir ve n(7) = 378'dir.
 
-Her b ≥ 2 tabanı için E_b(n(b)) = n(b) olduğunu polinom sertifikalarına dayanan bilgisayar destekli bir kanıtla gösteriyorum. Her tek taban ve b = 2 için ayrıca n(b)'nin bir çözüm olduğunu, tek çözüm olduğunu ve E_b(n) − n'nin işaretini yalnız orada değiştirdiğini elle kanıtlıyorum. Böylece her asal taban için sonuç bilgisayar gerektirmez. b ≥ 4 çift tabanlarda teklik kanıtlanmamış, ölçülmüştür: b < 2000 olan her tabanda 3b³ + 300'e kadar her n'yi saydım.
+Her b ≥ 2 tabanı için E_b(n(b)) = n(b) olduğunu polinom sertifikalarına dayanan bilgisayar destekli bir kanıtla gösteriyorum. Her tek taban ve b = 2 için ayrıca n(b)'nin bir çözüm olduğunu, tek çözüm olduğunu ve E_b(n) − n'nin işaretini yalnız orada değiştirdiğini elle kanıtlıyorum. Böylece her asal taban için sonuç bilgisayar gerektirmez. b ≥ 4 çift tabanlarda teklik, işaret değişimi ve derinlik, sürüm 1.1'de eklenen eşlik notunda [29] elle kanıtlanmıştır. Ondan önce yalnız sayılmıştı, b < 2000 olan her çift tabanda 3b³ + 300'e kadar her n için.
 
 Programların sınaması olarak yer formülünü ayrıca tam sayı aritmetiğiyle 5 ≤ p < 10¹⁰ olan bütün asallarda (2 ve 3 tabanlarını doğrudan saydım), 20 ile 200 basamak arasındaki 12 000 rastgele asalda ve 3 ≤ e ≤ 136 279 841 aralığındaki bilinen 2^e − 1 Mersenne asallarında denetledim. Bunlar 22 Kasım 2026'da bilinen 52 Mersenne asalından (GIMPS listesi [7]) en küçüğü olan 2² − 1 = 3 dışındaki 51 tanesidir. Bileşik bir m için c(1)···c(n) çarpımında m'nin üssü başka bir büyüklüktür. Karesiz m için K_m(n) = n denkleminin (Bölüm 6.7) yalnız bir çözümü vardır ve çözüm en büyük asal çarpanın noktasıdır.
 
@@ -105,7 +105,7 @@ Bu dilde: d − 1. satır 1, −1, 1, −1, … diye gider ve ilk kez r sütunun
 b evreninde her k ≥ 1 satırı için k'nin iki yarısı, ⌊k/2⌋ ve ⌈k/2⌉, toplanır ve taşmalar sayılır. Teorem 2'ye göre her taşma tek bir varlıktır. E_b(n), 1'den n'ye kadar satırlardaki taşmaların toplamıdır. Bölüm 4 ile 7 bunu ayrıntısıyla işler. Sonuçlar şunlardır:
 
 1. E_b(n) = n eşitliğini sağlayan n(b) her b ≥ 2 için vardır (Teorem 4, GEÇERLİ, bilgisayar destekli kanıt).
-2. Bu çözüm her tek b ve b = 2 için tektir (Teorem 5, GEÇERLİ, kanıt). Çift b ≥ 4 için teklik b < 2000 olan her tabanda sayıldı (ÖLÇÜLDÜ).
+2. Bu çözüm her tek b ve b = 2 için tektir (Teorem 5, GEÇERLİ, kanıt). Çift b ≥ 4 için de tektir (GEÇERLİ, kanıt, eşlik notu [29]).
 3. n(b), yalnız b'nin 6'ya göre kalanına bağlı bir polinomdur.
 
 | evren b | 7 | 9 | 10 |
@@ -227,7 +227,7 @@ Bileşik bir b tabanında E_b(n) yine iyi tanımlı bir elde sayısıdır, fakat
 
 ### 4.4 Bow Draw noktası
 
-(6.1) formülünün verdiği n(b) sayısına b'nin Bow Draw noktası diyorum. Teorem 4, her b ≥ 2 için E_b(n(b)) = n(b) olduğunu gösterir. Tek b ve b = 2 için başka çözüm yoktur (Teorem 5). Çift b ≥ 4 için sayılan aralıkta başka çözüm bulunmadı (Bölüm 6.1). Ad, D_b'nin biçimini anlatır. Fark önce, gerilen bir yay gibi aşağı iner. En dibe b³ civarında varır. Sonra yükselir ve sıfırı n(b)'de keser. Okun düştüğü yer burasıdır.
+(6.1) formülünün verdiği n(b) sayısına b'nin Bow Draw noktası diyorum. Teorem 4, her b ≥ 2 için E_b(n(b)) = n(b) olduğunu gösterir. Tek b ve b = 2 için başka çözüm yoktur (Teorem 5). Çift b ≥ 4 için de başka çözüm yoktur (eşlik notu [29]). Ad, D_b'nin biçimini anlatır. Fark önce, gerilen bir yay gibi aşağı iner. En dibe b³ civarında varır. Sonra yükselir ve sıfırı n(b)'de keser. Okun düştüğü yer burasıdır.
 
 ## 5. Bow Draw: yöntem
 
@@ -285,6 +285,8 @@ b ≡ 5 (mod 6):       n(b) = b³ + (4b² + 5b − 11) / 6    (6.1)
 
 **Teorem 6 (derinlik).** Tek b için D_b(n)'nin bütün n ≥ 1 üzerindeki en küçük değeri −(b − 1)(b + 2)'dir. Bu değer n = b³ − 1'de alınır.
 
+**Çift tabanlar (sürüm 1.1).** Teorem 5 her çift b ≥ 4 için de geçerlidir. Çift b ≥ 4 için D_b(n)'nin bütün n ≥ 1 üzerindeki en küçük değeri −(b² − 2)'dir ve tam olarak b³ − b² − 1 ≤ n ≤ b³ − b² + b − 1 satırlarında alınır. İkisi de eşlik notunda [29] kanıtlanmıştır.
+
 | İfade | Durum |
 |---|---|
 | Teorem 4, her b ≥ 2 | GEÇERLİ (bilgisayar destekli kanıt), Bölüm 6.3 |
@@ -293,9 +295,8 @@ b ≡ 5 (mod 6):       n(b) = b³ + (4b² + 5b − 11) / 6    (6.1)
 | Teorem 6, tek b | GEÇERLİ (kanıt), Bölüm 6.4 |
 | Teorem 7, karesiz m | GEÇERLİ (kanıt), Bölüm 6.7 |
 | En uzak asal kuvvet çarpanı kuralı, bileşik m | ÖLÇÜLDÜ: 2 ≤ m ≤ 1000, üç istisna (72, 360, 544) |
-| b ≥ 4 çift tabanlarda teklik ve işaret düzeni | ÖLÇÜLDÜ: 4 ≤ b < 2000 olan her çift b'de her n ≤ 3b³ + 300 |
-| b ≥ 4 çift tabanlarda en küçük değer −(b² − 2); ilk kez n = b³ − b² − 1'de alınır ve n = b³ − b² + b − 1'e kadar sürer | ÖLÇÜLDÜ: 4 ≤ b < 600 olan her çift b |
-| b ≥ 4 çift tabanlarda sayılan aralığın ötesinde teklik | SINANMADI |
+| Çift b ≥ 4 için Teorem 4 ve 5 | GEÇERLİ (kanıt), eşlik notu [29] |
+| Çift b ≥ 4 için en küçük değer −(b² − 2), tam olarak b³ − b² − 1 ≤ n ≤ b³ − b² + b − 1 satırlarında | GEÇERLİ (kanıt), eşlik notu [29] |
 
 p ≥ 5 asalları için (6.1) formülünün tek satırlık bir biçimi vardır. ε = p mod 3 (1 veya 2) ile
 
@@ -304,6 +305,21 @@ n(p) = p³ + (4p² + (3 + ε)·p + 3ε − 17) / 6    (6.2)
 ```
 
 En küçük iki asal (6.1) kapsamındadır: n(2) = 12 ve n(3) = 33.
+
+(6.1)'den tek satırda iki biçim daha çıkar. Her b ≥ 2 için b³ < n(b) < (b + 1)³ olduğundan küp kök tabanı geri verir.
+
+```text
+b = ⌊∛n(b)⌋    (6.3)
+```
+
+e tek olmak üzere bir Mersenne asalı M = 2^e − 1, 6'ya bölümünden 1 kalanını verir ve (6.1)'den
+
+```text
+n(M) = M³ + (2M² + 2M − 7) / 3
+2^(3e) − n(M) = (7M² + 7M + 10) / 3    (6.4)
+```
+
+çıkar. Bir Mersenne asalının oku 2^(3e) = (M + 1)³'ün hemen altına düşer.
 
 ```text
 b      2    3    4     5     6     7     8     9
@@ -544,7 +560,7 @@ En küçük tabanlar formüllerin sınır durumlarıdır. (6.1) sınıf formül�
 ### 7.3 Geçersiz ve bozulan durumlar
 
 1. **Asal biçim p = 3'te.** ε = 0 ile (6.2), tam sayı olmayan 27 + 28/6 değerini verir. (6.2) biçimi yalnız p ≥ 5 için geçerlidir. Sınıf formülü n(3) = 33 verir.
-2. **Lemma 1 çift tabanda.** 4 tabanında h = 1 için carries_4(1, 2) = 0, fakat carries_4(2, 2) = 1'dir. h < 4000 için eşitlik 4 tabanında 1334, 6 tabanında 801, 10 tabanında 444 kez bozulur. Bölüm 6.4'teki kanıtın b ≥ 4 çift tabanlara uygulanamamasının nedeni budur.
+2. **Lemma 1 çift tabanda.** 4 tabanında h = 1 için carries_4(1, 2) = 0, fakat carries_4(2, 2) = 1'dir. h < 4000 için eşitlik 4 tabanında 1334, 6 tabanında 801, 10 tabanında 444 kez bozulur. Bölüm 6.4'teki kanıtın b ≥ 4 çift tabanlara uygulanamamasının nedeni budur. Çift tabanda onun yerine carries_b(h, h + 1) = σ(h) − t(h) geçerlidir, σ(h), h'nin b/2 ve üstü hanelerinin sayısıdır [29].
 3. **Bileşik m için çözüm tek değildir.** m = 4 için K_4(n) = n denkleminin 12 çözümü vardır. İlkleri 60, 65, 66, 67 ve 68'dir. Teklik asallardan asal kuvvetlerine geçmez.
 4. **Bileşik tabanda elde sayısı ile üs farklıdır.** b = 6 için E_6(256) = 256'dır, yani (6.1)'in dediği gibi n(6) = 256'dır. Fakat c(1)···c(256) çarpımında 6'nın üssü K_6(256) = min(770, 424) = 424'tür. K_6(n) = n denkleminin tek çözümü, Teorem 7'nin dediği gibi n = 33 = n(3)'tür.
 
@@ -573,7 +589,7 @@ Kapalı biçim tam sayı aritmetiğiyle E_p(n(p)) = n(p), D_p(n(p) − 1) = −1
 
    Yani uzaklık 3p²·(q − p)'ye yakındır. Şekil 4, (n(q) − n(p))/3p² değerinin q − p asal boşluğunu izlediğini gösterir. Bu, n(p) ≈ p³ olmasının sonucudur ve boşluğun kendisinden fazla bilgi taşımaz. 20 000'den küçük 2259 ardışık asal çiftinde n(q) − n(p)'nin q³ − p³ + (2/3)(q² − p²)'ye oranı 0,99889 ile 1,00483 arasındadır.
 3. **Parite (GEÇERLİ, kanıt).** n(b) tam olarak b ≡ 3, 9, 11 (mod 12) için tektir. p ≥ 5 asalları arasında bunlar p ≡ 11 (mod 12) asallarıdır.
-4. **En dipten oka uzaklık (tek b için GEÇERLİ, kanıt; çift b için ÖLÇÜLDÜ).** Tek b için uzaklık n(b) − (b³ − 1) = (2/3)b² + O(b)'dir. Örneğin b = 7 için 36, b = 31 için 660, b = 101 için 6884'tür. Çift b için en dibe, ölçüldüğü gibi ilk kez b³ − b² − 1'de varılıyorsa uzaklık tam olarak 2b² + b − 1'dir.
+4. **En dipten oka uzaklık (GEÇERLİ, kanıt).** Tek b için uzaklık n(b) − (b³ − 1) = (2/3)b² + O(b)'dir. Örneğin b = 7 için 36, b = 31 için 660, b = 101 için 6884'tür. Çift b ≥ 4 için en dibe ilk kez b³ − b² − 1'de varılır [29], uzaklık tam olarak 2b² + b − 1'dir.
 5. **Her parite için tek bir biçim (ÖLÇÜLDÜ).** D_b, b²'ye bölünür ve n, b² biriminde b³ kadar kaydırılır. O zaman büyük tek tabanların eğrileri tek bir kırık çizgiye, büyük çift tabanlarınki başka bir kırık çizgiye yaklaşır (Şekil 2). Sonlu b'de eğriler onlara yakındır ama eşit değildir: gerçek sıfırlar b = 101'de x = 0,6747, b = 301'de 0,6689, b = 100'de 1,0098, b = 300'de 1,0033'tedir. Tek tabanlarda en küçük değer x = (n − b³)/b² = 0'da −1'dir. Çizgi 3/2 eğimle x = 1'de 1/2'ye çıkar, x = 2/3'te sıfırı keser ve sonra 1/2 eğimle yükselir. Çift tabanlarda en küçük değer x = −1'de −1'dir. Çizgi 1/2 eğimle yükselip x = 1'de sıfırı keser ve sonra 3/2 eğimle yükselir. b = 1001 için x = 0, 2/3, 1 ve 2'deki ölçekli değerler −1,001, −0,001, 0,499 ve 0,998'dir. b = 1000 için x = −1, 1 ve 2'deki değerler −1,000, −0,001 ve 1,4985'tir.
 6. **Tabanlar boyunca üçüncü farklar (ÖLÇÜLDÜ).** Ardışık b'ler üzerinde n(b) dizisi tek bir polinom değildir. Üçüncü farkları n(b + 3) − 3n(b + 2) + 3n(b + 1) − n(b), işaret değiştirerek büyür (b = 2, 3, 4, 5, ... için −15, 37, −40, 72, ...). Düzen, n(b)'nin bir polinom olduğu her sınıfın içindedir.
 
@@ -626,8 +642,8 @@ Ham çıktı `tests/RESULTS.md` dosyasının 10. bölümündedir. Koşu bu makin
 
 ## 9. Sınırlar ve açık sorular
 
-1. **Çift tabanlar.** b ≥ 4 çift tabanlarda çözümün tekliğini ve en küçük değerin yerini kanıtlayamadım; ölçtüm. Lemma 1 çift tabanlarda bozulduğu için tek taban kanıtı aktarılamaz. Çift tabanlar için bir kanıt açık bir sorudur.
-2. **Bilgisayar destekli adım.** b ≥ 4 çift tabanlarda Teorem 4, `tests/check_certificates.py` tarafından tam rasyonel aritmetikle denetlenen polinom sertifikalarına dayanır. Program kısadır ve bir saniyeden kısa sürede çalışır. Yine de okurun programa güvenmesi veya onu yeniden yazması gerekir. Tek b ve b = 2 için Bölüm 6.4 ve 6.5'teki yazılı kanıtlar ona gerek duymaz.
+1. **Çift tabanlar.** Sürüm 1.0'da b ≥ 4 çift tabanlarda çözümün tekliği ve en küçük değerin yeri ölçülmüştü, kanıtlanmamıştı. Lemma 1 çift tabanlarda bozulduğu için tek taban kanıtı aktarılamaz. Eşlik notu [29] bunları başka bir yoldan kanıtlar. Çift tabanda bir hane, h + h toplamında yalnız b/2 ve üstüyse elde verir. Bu kanıt henüz ikinci bir kişi tarafından okunmadı.
+2. **Bilgisayar destekli adım.** Bölüm 6.3'teki Teorem 4 kanıtı, `tests/check_certificates.py` tarafından tam rasyonel aritmetikle denetlenen polinom sertifikalarına dayanır. Program kısadır ve bir saniyeden kısa sürede çalışır. Yine de okurun programa güvenmesi veya onu yeniden yazması gerekir. Tek b ve b = 2 için Bölüm 6.4 ve 6.5'teki yazılı kanıtlar ona gerek duymaz. Çift b ≥ 4 için eşlik notu [29] da ona gerek duymaz.
 3. **Bağımsız okuma.** Bölüm 6.4 ve 6.5'teki yazılı kanıtları henüz bağımsız bir okura denetletmedim. İçlerindeki her ara değeri ve tekdüzelik iddiasını Bölüm 8'de listelenen tek tabanlarda sayısal olarak denetledim.
 4. **Asallık testi değildir.** Teorem 4 her tabanda geçerli olduğu için E_b(n(b)) = n(b) eşitliği asalları bileşiklerden ayıramaz. Kummer'in üs yorumu yalnız asal tabanlarda geçerlidir.
 5. **Çarpanlara ayırma yöntemi değildir.** Teorem 7 ve bileşik m ölçümleri m'nin çarpanlarını kullanır. Hız iddiam yok.
@@ -641,7 +657,7 @@ Ham çıktı `tests/RESULTS.md` dosyasının 10. bölümündedir. Koşu bu makin
 
 Her n ≥ 2 sayısı tam olarak bir evrenin ilk çiftidir ve τ(n) − 1 evrende görünür. Asal, yalnız kendi evreninde görünen sayıdır. Bu yüzden dilde tek bir asal biçim vardır, `[1][1]`. Sıradan hanelerle toplama yalnız hiçlik ve varlık taşır. Bileşik bir sayının Pascal satırı, sayıya göre okununca, sayının kopya olarak göründüğü en küçük evrenin ilk çiftinin sütununda ilk kez bozulur; bir asalın satırı hiç bozulmaz. Bu üç sonucun içeriği klasiktir; dil onlara tek bir resim verir (Bölüm 3.6).
 
-Her b ≥ 2 tabanında, merkez binom katsayılarının 1'den n'ye kadar satırlardaki eldeleri, b³'ün hemen ötesinde (6.1)'in verdiği n(b) noktasında satır sayısına yetişir. Tek tabanlarda ve 2 tabanında ikisinin eşit olduğu tek nokta budur, fark işaretini yalnız orada değiştirir ve bunların hepsi elle kanıtlıdır. b ≥ 4 çift tabanlarda teklik ölçülmüştür, kanıtlanmamıştır. Asal p için E_p(n), merkez binom katsayılarının çarpımında p'nin üssüdür. Karesiz bir m için Teorem 7, K_m(n) = n denkleminin tek çözümünü en büyük asal çarpanın noktasına yerleştirir. Düşme yerleri basit kurallara uyar. b'nin 6'ya göre kalanına bağlıdırlar ve küpün yaklaşık (2/3)b² veya b² ötesindedirler. p < q ardışık asallarının okları arasında yaklaşık 3p²(q − p) uzaklık vardır.
+Her b ≥ 2 tabanında, merkez binom katsayılarının 1'den n'ye kadar satırlardaki eldeleri, b³'ün hemen ötesinde (6.1)'in verdiği n(b) noktasında satır sayısına yetişir. Tek tabanlarda ve 2 tabanında ikisinin eşit olduğu tek nokta budur, fark işaretini yalnız orada değiştirir ve bunların hepsi elle kanıtlıdır. b ≥ 4 çift tabanlarda aynısı eşlik notunda [29] elle kanıtlanmıştır. Asal p için E_p(n), merkez binom katsayılarının çarpımında p'nin üssüdür. Karesiz bir m için Teorem 7, K_m(n) = n denkleminin tek çözümünü en büyük asal çarpanın noktasına yerleştirir. Düşme yerleri basit kurallara uyar. b'nin 6'ya göre kalanına bağlıdırlar ve küpün yaklaşık (2/3)b² veya b² ötesindedirler. p < q ardışık asallarının okları arasında yaklaşık 3p²(q − p) uzaklık vardır.
 
 ## Ek A. Sezgilerim ve çıkış noktam
 
@@ -743,5 +759,6 @@ Başka sezgilerimi (var yok var: `101`, üst evren, yarım ve senkron) yayımlan
 26. L. Du ve J. C. Lagarias, "Partial factorizations of products of binomial coefficients", International Journal of Number Theory 18 (2022), no. 3, 691–728, doi:10.1142/S1793042122500373, arXiv:2006.15439.
 27. M. D. Hirschhorn, "The asymptotic behavior of ∏_{k=0}^{n} C(n, k)", The Fibonacci Quarterly 51 (2013), no. 2, 163–173, doi:10.1080/00150517.2013.12427960.
 28. B. C. Kellner, "Asymptotic products of binomial and multinomial coefficients revisited", Integers 24 (2024), Paper A59, doi:10.5281/zenodo.12167556, arXiv:2312.11369.
+29. J. Augustus, "Bow Draw in even bases: uniqueness, sign pattern and depth for every even base", sürüm 1.1, 2026, aynı arşivde eşlik notu, doi:10.5281/zenodo.24902210.
 
 Bu paketteki kaynak kod MIT lisansıyla, metin, şekiller ve tablolar CC BY 4.0 lisansıyla sunulur. Telif hakkı © 2026 James Augustus.

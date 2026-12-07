@@ -326,3 +326,31 @@ b =   15  zero of D_b from Step 6 at n = 3533  PASS
 odd bases 3 <= b <= 401: 200 bases, 0 failures
 [303.09 s, peak 30572 KB]
 ```
+
+## 13. Steps of the even-base proof (version 1.1)
+
+`python3 tests/check_even_proof.py 40`, added on 6 December 2026 with the companion note on even bases (`paper/BOW_DRAW_EVEN_EN.md`). For every even b from 2 to 40 the program checks Lemmas 1 to 4 and 6, Steps 1 to 4, the depth with the exact set of rows where it is attained, and that b³ + b² + b − 2 is the only solution. The first 17 lines (b = 2 to 34) are omitted. Each of them reads `all steps PASS`.
+
+```text
+b =  36  n(b) =  47986  all steps PASS
+b =  38  n(b) =  56352  all steps PASS
+b =  40  n(b) =  65638  all steps PASS
+20 even bases, 0 failures
+[2.15 s, peak 48320 KB]
+```
+
+## 14. Even bases, counted directly (version 1.1)
+
+`python3 tests/check_even_independent.py`. This one uses no formula of the note. It adds the carries row by row for every even b from 2 to 64 and every n ≤ 3b³ + 300, and compares with Theorems A and B. Lines for b = 8 to 58 are omitted. Each of them reads `True True` and `True`.
+
+```text
+  b      n(b) zeros==[n(b)] signOK      min  -(b^2-2) depth set OK
+  2        12          True   True       -2        -2         True
+  4        82          True   True      -14       -14         True
+  6       256          True   True      -34       -34         True
+...
+ 60    219658          True   True    -3598     -3598         True
+ 62    242232          True   True    -3842     -3842         True
+ 64    266302          True   True    -4094     -4094         True
+[1.85 s, peak 9976 KB]
+```

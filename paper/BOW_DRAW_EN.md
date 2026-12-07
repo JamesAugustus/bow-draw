@@ -4,13 +4,13 @@ James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7
 
 Where the carries of the central binomial coefficients catch up with the number of rows
 
-Version 1.0, 23 November 2026 · DOI [10.5281/zenodo.24451375](https://doi.org/10.5281/zenodo.24451375)
+Version 1.1, 6 December 2026 · DOI [10.5281/zenodo.24902210](https://doi.org/10.5281/zenodo.24902210)
 
 ## Abstract
 
 Fix a base b ≥ 2. For every row k ≥ 1 of Pascal's triangle, add the two halves ⌊k/2⌋ and ⌈k/2⌉ in base b and count the carries. Let E_b(n) be the total number of carries over the rows 1 to n. When b is a prime p, Kummer's theorem says that E_p(n) is the exponent of p in the product c(1)·c(2)···c(n) of the central binomial coefficients c(k) = C(k, ⌊k/2⌋). The difference E_b(n) − n first falls, reaches a minimum near b³, then rises and crosses zero (for even b ≥ 4 this shape is measured, not proved). I call the crossing point the Bow Draw point n(b). It is given exactly by a formula that depends only on b modulo 6. For example n(b) = b³ + b² + b − 2 for every even b, and n(7) = 378.
 
-I prove that E_b(n(b)) = n(b) for every base b ≥ 2 by a computer-assisted proof with polynomial certificates. For every odd base and for b = 2 I also prove by hand that n(b) is a solution, that it is the only one, and that E_b(n) − n changes sign only there. So for every prime base the result needs no computer. For even bases b ≥ 4 the uniqueness is measured, not proved: for every base b < 2000 I counted every n up to 3b³ + 300.
+I prove that E_b(n(b)) = n(b) for every base b ≥ 2 by a computer-assisted proof with polynomial certificates. For every odd base and for b = 2 I also prove by hand that n(b) is a solution, that it is the only one, and that E_b(n) − n changes sign only there. So for every prime base the result needs no computer. For even bases b ≥ 4 the uniqueness, the sign change and the depth are proved by hand in the companion note [18], added in version 1.1. Before that they were only counted, for every even b < 2000 and every n up to 3b³ + 300.
 
 As a test of the programs, the location formula was also checked with exact integer arithmetic for all primes 5 ≤ p < 10¹⁰ (the bases 2 and 3 are counted directly), for 12 000 random primes with 20 to 200 digits, and for the known Mersenne primes 2^e − 1 with 3 ≤ e ≤ 136 279 841. These are 51 of the 52 Mersenne primes known on 22 November 2026 (list of GIMPS [7]): all except the smallest one, 2² − 1 = 3, whose base 3 is counted directly. All 51 are listed in Appendix A. For a composite m, the exponent of m in c(1)···c(n) is a different quantity. For square-free m the equation K_m(n) = n (Section 5.7) has exactly one solution, at the point of the largest prime factor: every prime has its own point, and a square-free composite takes the point of a prime.
 
@@ -101,7 +101,7 @@ For a composite base b, E_b(n) is still a well-defined carry count, but it is no
 
 ### 3.4 Bow Draw point
 
-I call the number n(b) given by formula (5.1) the Bow Draw point of b. Theorem 1 shows that E_b(n(b)) = n(b) for every b ≥ 2. For odd b and for b = 2 it is the only solution (Theorem 2). For even b ≥ 4 no other solution was found in the counted range (Section 5.1). The name describes the shape of D_b. The difference first goes down, like a bow being drawn. It reaches its lowest point near b³. Then it rises and crosses zero at n(b), which is where the arrow lands.
+I call the number n(b) given by formula (5.1) the Bow Draw point of b. Theorem 1 shows that E_b(n(b)) = n(b) for every b ≥ 2. For odd b and for b = 2 it is the only solution (Theorem 2). For even b ≥ 4 it is also the only solution (companion note [18]). The name describes the shape of D_b. The difference first goes down, like a bow being drawn. It reaches its lowest point near b³. Then it rises and crosses zero at n(b), which is where the arrow lands.
 
 ### 3.5 Status of statements
 
@@ -170,6 +170,8 @@ b ≡ 5 (mod 6):       n(b) = b³ + (4b² + 5b − 11) / 6    (5.1)
 
 **Theorem 3 (depth).** For odd b, the minimum of D_b(n) over all n ≥ 1 is −(b − 1)(b + 2). It is attained at n = b³ − 1.
 
+**Even bases (version 1.1).** Theorem 2 also holds for every even b ≥ 4. For even b ≥ 4 the minimum of D_b(n) over all n ≥ 1 is −(b² − 2), and it is attained exactly for b³ − b² − 1 ≤ n ≤ b³ − b² + b − 1. Both are proved in the companion note [18].
+
 | Statement | Status |
 |---|---|
 | Theorem 1, every b ≥ 2 | HOLDS (computer-assisted proof), Section 5.3 |
@@ -178,9 +180,8 @@ b ≡ 5 (mod 6):       n(b) = b³ + (4b² + 5b − 11) / 6    (5.1)
 | Theorem 3, odd b | HOLDS (proof), Section 5.4 |
 | Theorem 4, square-free m | HOLDS (proof), Section 5.7 |
 | Rule of the farthest prime-power factor, composite m | MEASURED: 2 ≤ m ≤ 1000, three exceptions (72, 360, 544) |
-| Uniqueness and sign pattern for even b ≥ 4 | MEASURED: every n ≤ 3b³ + 300 for every even b with 4 ≤ b < 2000 |
-| Minimum for even b ≥ 4, value −(b² − 2), first reached at n = b³ − b² − 1 and kept up to n = b³ − b² + b − 1 | MEASURED: every even b with 4 ≤ b < 600 |
-| Uniqueness for even b ≥ 4 beyond the counted range | UNTESTED |
+| Theorems 1 and 2 for even b ≥ 4 | HOLDS (proof), companion note [18] |
+| Minimum for even b ≥ 4, value −(b² − 2), attained exactly for b³ − b² − 1 ≤ n ≤ b³ − b² + b − 1 | HOLDS (proof), companion note [18] |
 
 For primes p ≥ 5 the formula (5.1) has a one-line form. With ε = p mod 3 (1 or 2),
 
@@ -189,6 +190,21 @@ n(p) = p³ + (4p² + (3 + ε)·p + 3ε − 17) / 6    (5.2)
 ```
 
 The two smallest primes are covered by (5.1): n(2) = 12 and n(3) = 33.
+
+Two more forms follow from (5.1) in one line. Since b³ < n(b) < (b + 1)³ for every b ≥ 2, the cube root brings the base back.
+
+```text
+b = ⌊∛n(b)⌋    (5.3)
+```
+
+A Mersenne prime M = 2^e − 1 with e odd is 1 modulo 6, so (5.1) gives
+
+```text
+n(M) = M³ + (2M² + 2M − 7) / 3
+2^(3e) − n(M) = (7M² + 7M + 10) / 3    (5.4)
+```
+
+The arrow of a Mersenne prime lands just below 2^(3e) = (M + 1)³.
 
 ```text
 b      2    3    4     5     6     7     8     9
@@ -429,7 +445,7 @@ The smallest bases are boundary cases of the formulas. The class formula (5.1) c
 ### 6.3 Invalid and failing cases
 
 1. **The prime form at p = 3.** With ε = 0, (5.2) gives 27 + 28/6, which is not an integer. The form (5.2) is valid only for p ≥ 5. The class formula gives n(3) = 33.
-2. **Lemma 1 in an even base.** In base 4 with h = 1, carries_4(1, 2) = 0 but carries_4(2, 2) = 1. For h < 4000 the equality fails 1334 times in base 4, 801 times in base 6 and 444 times in base 10. This is why the proof of Section 5.4 does not apply to even bases ≥ 4.
+2. **Lemma 1 in an even base.** In base 4 with h = 1, carries_4(1, 2) = 0 but carries_4(2, 2) = 1. For h < 4000 the equality fails 1334 times in base 4, 801 times in base 6 and 444 times in base 10. This is why the proof of Section 5.4 does not apply to even bases ≥ 4. What holds there instead is carries_b(h, h + 1) = σ(h) − t(h), where σ(h) counts the digits of h that are at least b/2 [18].
 3. **The exponent of a composite is not unique.** For m = 4, K_4(n) = n has 12 solutions, starting with 60, 65, 66, 67 and 68. Uniqueness does not carry over from primes to prime powers.
 4. **Carry count and exponent differ for a composite base.** For b = 6, E_6(256) = 256, so n(6) = 256 as (5.1) says. But the exponent of 6 in c(1)···c(256) is K_6(256) = min(770, 424) = 424. The only solution of K_6(n) = n is n = 33 = n(3), as Theorem 4 says.
 
@@ -458,7 +474,7 @@ The formula (5.1) fixes the landing point of every base. The status of each item
 
    So the distance is close to 3p²·(q − p). Figure 4 shows that (n(q) − n(p))/3p² follows the prime gap q − p. This is a consequence of n(p) ≈ p³ and carries no information beyond the gap itself. For the 2259 pairs of consecutive primes below 20 000, the ratio of n(q) − n(p) to q³ − p³ + (2/3)(q² − p²) lies between 0.99889 and 1.00483.
 3. **Parity (HOLDS, proof).** n(b) is odd exactly for b ≡ 3, 9, 11 (mod 12). Among primes p ≥ 5 these are the primes p ≡ 11 (mod 12).
-4. **Distance from the minimum to the arrow (HOLDS, proof for odd b; MEASURED for even b).** For odd b it is n(b) − (b³ − 1) = (2/3)b² + O(b). For example it is 36 for b = 7, 660 for b = 31 and 6884 for b = 101. For even b, if the minimum is first reached at b³ − b² − 1 as measured, the distance is exactly 2b² + b − 1.
+4. **Distance from the minimum to the arrow (HOLDS, proof).** For odd b it is n(b) − (b³ − 1) = (2/3)b² + O(b). For example it is 36 for b = 7, 660 for b = 31 and 6884 for b = 101. For even b ≥ 4 the minimum is first reached at b³ − b² − 1 [18], so the distance is exactly 2b² + b − 1.
 5. **One shape for each parity (MEASURED).** Scale D_b by b² and shift n by b³ in units of b². Then the curves of large odd bases come close to one broken line and those of large even bases to another (Figure 2). For finite b the curves are close to them but not equal: the actual zeros are at x = 0.6747 for b = 101, 0.6689 for b = 301, 1.0098 for b = 100 and 1.0033 for b = 300. Odd bases have the minimum −1 at x = (n − b³)/b² = 0, rise with slope 3/2 and reach 1/2 at x = 1, cross zero at x = 2/3 and then rise with slope 1/2. Even bases have the minimum −1 at x = −1, rise with slope 1/2 to cross zero at x = 1 and then rise with slope 3/2. For b = 1001 the scaled values at x = 0, 2/3, 1 and 2 are −1.001, −0.001, 0.499 and 0.998. For b = 1000 the values at x = −1, 1 and 2 are −1.000, −0.001 and 1.4985.
 6. **Third differences across bases (MEASURED).** The sequence n(b) over consecutive b is not a single polynomial. Its third differences n(b + 3) − 3n(b + 2) + 3n(b + 1) − n(b) alternate in sign and grow (−15, 37, −40, 72, ... for b = 2, 3, 4, 5, ...). The regularity is inside each class, where n(b) is a polynomial.
 
@@ -494,8 +510,8 @@ The direct counts do not depend on any formula. The closed-form checks evaluate 
 
 ## 8. Limits and open questions
 
-1. **Even bases.** For even b ≥ 4 the uniqueness of the solution and the position of the minimum are measured, not proved. Lemma 1 fails in even bases, so the odd-base proof does not transfer. A proof for even bases is open.
-2. **Computer-assisted step.** For even b ≥ 4, Theorem 1 rests on polynomial certificates checked by `tests/check_certificates.py` in exact rational arithmetic. The program is short and runs in under a second, but a reader must trust or re-implement it. For odd b and b = 2 the written proofs in Sections 5.4 and 5.5 do not need it.
+1. **Even bases.** In version 1.0 the uniqueness of the solution and the position of the minimum for even b ≥ 4 were measured, not proved. Lemma 1 fails in even bases, so the odd-base proof does not transfer. The companion note [18] proves them in another way. In an even base a digit produces a carry in h + h exactly when it is at least b/2. That proof has not yet been read by a second person.
+2. **Computer-assisted step.** The proof of Theorem 1 in Section 5.3 rests on polynomial certificates checked by `tests/check_certificates.py` in exact rational arithmetic. The program is short and runs in under a second, but a reader must trust or re-implement it. For odd b and b = 2 the written proofs in Sections 5.4 and 5.5 do not need it. For even b ≥ 4 the companion note [18] does not need it either.
 3. **Independent reading.** The written proofs in Sections 5.4 and 5.5 have not yet been checked by an independent reader. Every landmark value and monotonicity claim in them was checked numerically for the odd bases listed in Section 7.
 4. **Not a primality test.** Theorem 1 holds for every base, so E_b(n(b)) = n(b) cannot separate primes from composites. Kummer's interpretation as an exponent holds only for prime bases.
 5. **Not a factoring method.** Theorem 4 and the measurements for composite m use the factorization of m. No speed claim is made.
@@ -506,7 +522,7 @@ The direct counts do not depend on any formula. The closed-form checks evaluate 
 
 ## 9. Conclusion
 
-For every base b ≥ 2, the carries of the central binomial coefficients, summed over rows 1 to n, catch up with the number of rows at the point n(b) given by (5.1), just beyond b³. For odd bases and for base 2 this is the only point where they are equal, the difference changes sign only there, and all of this is proved by hand. For even bases b ≥ 4 uniqueness is measured, not proved. For a prime p, E_p(n) is the exponent of p in the product of the central binomial coefficients. For a square-free m, Theorem 4 places the only solution of K_m(n) = n at the point of the largest prime factor. The landing points follow simple rules. They depend on b modulo 6 and lie about (2/3)b² or b² beyond the cube. The arrows of consecutive primes p < q are about 3p²(q − p) apart.
+For every base b ≥ 2, the carries of the central binomial coefficients, summed over rows 1 to n, catch up with the number of rows at the point n(b) given by (5.1), just beyond b³. For odd bases and for base 2 this is the only point where they are equal, the difference changes sign only there, and all of this is proved by hand. For even bases b ≥ 4 the same is proved by hand in the companion note [18]. For a prime p, E_p(n) is the exponent of p in the product of the central binomial coefficients. For a square-free m, Theorem 4 places the only solution of K_m(n) = n at the point of the largest prime factor. The landing points follow simple rules. They depend on b modulo 6 and lie about (2/3)b² or b² beyond the cube. The arrows of consecutive primes p < q are about 3p²(q − p) apart.
 
 ## Appendix A. All Mersenne primes checked
 
@@ -568,6 +584,10 @@ For every p the program checks, in exact integer arithmetic with GMP: E_p(n(p)) 
 | 82 589 933 | 24 862 048 | PASS | 237.6 |
 | 136 279 841 | 41 024 320 | PASS | 445.6 |
 
+## Acknowledgment
+
+In version 1.0 I had counted the even bases and seen why the count held, but I had not written a general proof. Thanks to Md. Shorif Hossan, Assistant Professor of Applied Mathematics at the University of Dhaka, who remarked that uniqueness for the remaining even bases would be an interesting direction, I saw that counting was not enough and turned my attention back to the question I needed to look at. In version 1.1 I have tried to give the proof.
+
 ## References
 
 1. E. E. Kummer, "Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen", Journal für die reine und angewandte Mathematik 44 (1852), 93–146, doi:10.1515/crll.1852.44.93.
@@ -578,7 +598,7 @@ For every p the program checks, in exact integer arithmetic with GMP: E_p(n(p)) 
 6. D. H. Lehmer, "An extended theory of Lucas' functions", Annals of Mathematics (2) 31 (1930), no. 3, 419–448, doi:10.2307/1968235.
 7. Great Internet Mersenne Prime Search, List of known Mersenne prime numbers, https://www.mersenne.org/primes/, accessed 22 November 2026.
 8. J. Augustus, "Pascal Mersenne Rows: powers of two as carry-free Pascal rows in Mersenne bases", 2026, https://github.com/JamesAugustus/pascal-mersenne-rows.
-9. J. Augustus, "FactorX: the universe language of numbers and its main example, Bow Draw", version 1.0, 2026, companion document in the same archive, doi:10.5281/zenodo.24451375.
+9. J. Augustus, "FactorX: the universe language of numbers and its main example, Bow Draw", version 1.1, 2026, companion document in the same archive, doi:10.5281/zenodo.24902210.
 10. A. Granville, "Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers", in: J. Borwein et al. (eds.), Organic Mathematics (Burnaby, BC, 1995), CMS Conference Proceedings 20, American Mathematical Society, Providence, RI, 1997, 253–276, https://dms.umontreal.ca/~andrew/Binomial/.
 11. H. Delange, "Sur la fonction sommatoire de la fonction « somme des chiffres »", L'Enseignement Mathématique (2) 21 (1975), 31–47, doi:10.5169/seals-47328.
 12. J. R. Trollope, "An explicit expression for binary digital sums", Mathematics Magazine 41 (1968), no. 1, 21–25, doi:10.1080/0025570X.1968.11975826.
@@ -587,5 +607,6 @@ For every p the program checks, in exact integer arithmetic with GMP: E_p(n(p)) 
 15. B. C. Kellner, "Asymptotic products of binomial and multinomial coefficients revisited", Integers 24 (2024), Paper A59, doi:10.5281/zenodo.12167556, arXiv:2312.11369.
 16. J. M. Holte, "Carries, combinatorics, and an amazing matrix", The American Mathematical Monthly 104 (1997), no. 2, 138–149, doi:10.1080/00029890.1997.11990612.
 17. P. Diaconis and J. Fulman, "Carries, shuffling, and an amazing matrix", The American Mathematical Monthly 116 (2009), no. 9, 788–803, doi:10.4169/000298909X474864, arXiv:0806.3583.
+18. J. Augustus, "Bow Draw in even bases: uniqueness, sign pattern and depth for every even base", version 1.1, 2026, companion note in the same archive, doi:10.5281/zenodo.24902210.
 
 The source code in this package is licensed under MIT. The text, figures and tables are licensed under CC BY 4.0. Copyright © 2026 James Augustus.

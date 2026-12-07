@@ -4,7 +4,7 @@ Bow Draw, Pascal üçgeni üzerine bir sayma sorusudur. Her k satırı için ⌊
 
 [English](README.md)
 
-> **Sürüm 1.0 (23 Kasım 2026).** Henüz başkaları tarafından incelenmedi. b ≥ 4 çift tabanlarda teklik ölçülmüştür, kanıtlanmamıştır.
+> **Sürüm 1.1 (6 Aralık 2026).** Henüz başkaları tarafından incelenmedi. Sürüm 1.1, b ≥ 4 çift tabanlarda teklik ve derinlik için yazılı bir kanıt ekler.
 
 ## Sonuç ve örnek
 
@@ -24,7 +24,7 @@ b      2    3     5     7     11     13     17     19
 n(b)   12   33   144   378   1419   2316   5118   7110
 ```
 
-Makalelerde n(b)'nin her b ≥ 2 tabanında bir çözüm olduğunu kanıtlıyorum. Her tek tabanda ve 2 tabanında yazılı bir kanıt, n(b)'nin bir çözüm ve tek çözüm olduğunu gösteriyor; bu yüzden asal tabanlarda bilgisayar gerekmez. Öteki çift tabanlarda varlık kanıtı bilgisayar desteklidir. b ≥ 4 çift tabanlarda tekliği b < 2000 olan her tabanda sayarak denetledim, kanıtlamadım. Sonuç bir asallık testi veya çarpanlara ayırma yöntemi değildir.
+Makalelerde n(b)'nin her b ≥ 2 tabanında bir çözüm olduğunu kanıtlıyorum. Her tek tabanda ve 2 tabanında yazılı bir kanıt, n(b)'nin bir çözüm ve tek çözüm olduğunu gösteriyor; bu yüzden asal tabanlarda bilgisayar gerekmez. Öteki çift tabanlar için sürüm 1.1 aynısının yazılı kanıtını ekler, [paper/BOW_DRAW_EVEN_TR.pdf](paper/BOW_DRAW_EVEN_TR.pdf). Ondan önce varlık kanıtı bilgisayar destekliydi, teklik ise yalnız sayılmıştı, b < 2000 olan her tabanda. Sonuç bir asallık testi veya çarpanlara ayırma yöntemi değildir.
 
 ## FactorX: içinde doğduğu dil
 
@@ -46,6 +46,8 @@ Ana denetimler için Python 3.8 veya sonrası yeter. Üçüncü taraf paket gere
 python3 tests/check_small.py
 python3 tests/check_certificates.py
 python3 tests/check_proof_steps.py
+python3 tests/check_even_proof.py
+python3 tests/check_even_independent.py
 python3 tests/check_odd_existence.py
 python3 tests/check_primes.py
 python3 tests/check_composite.py
@@ -67,7 +69,7 @@ Ekran kartı taraması 64 bit gölgelendirici tam sayılarıyla Vulkan 1.2 ve `g
 
 ## Dosyalar ve koşullar
 
-- `paper/`: hakemler için Bow Draw makalesi, Türkçe (`BOW_DRAW_TR`) ve İngilizce (`BOW_DRAW_EN`), PDF ve Markdown.
+- `paper/`: hakemler için Bow Draw makalesi, Türkçe (`BOW_DRAW_TR`) ve İngilizce (`BOW_DRAW_EN`), PDF ve Markdown. Sürüm 1.1'de eklenen çift tabanlar eşlik notu yanındadır (`BOW_DRAW_EVEN_TR` ve `BOW_DRAW_EVEN_EN`).
 - `full/`: FactorX tam metni, dil ve sezgilerimle, Türkçe (`FACTORX_TR`) ve İngilizce (`FACTORX_EN`).
 - `README.md`: bu sayfanın İngilizcesi.
 - `figures/`: beş şekil, İngilizce ve Türkçe (`_tr` ekli).
@@ -80,11 +82,11 @@ Ekran kartı taraması 64 bit gölgelendirici tam sayılarıyla Vulkan 1.2 ve `g
 
 Bu çalışmayı bir derste, konuşmada, makalede ya da programda kullanırsanız lütfen şöyle atıf yapın:
 
-> James Augustus, "Bow Draw: where the carries of the central binomial coefficients catch up with the number of rows", version 1.0, 2026, doi:10.5281/zenodo.24451375.
+> James Augustus, "Bow Draw: where the carries of the central binomial coefficients catch up with the number of rows", version 1.1, 2026, doi:10.5281/zenodo.24902210.
 
 > James Augustus, "FactorX: the universe language of numbers and its main example, Bow Draw", 2026, ORCID 0009-0002-7286-7730.
 
-Depo: https://github.com/JamesAugustus/bow-draw · DOI: [10.5281/zenodo.24451375](https://doi.org/10.5281/zenodo.24451375) (Zenodo'da arşivli). Atıf bilgisi [CITATION.cff](CITATION.cff) dosyasındadır.
+Depo: https://github.com/JamesAugustus/bow-draw · DOI: [10.5281/zenodo.24902210](https://doi.org/10.5281/zenodo.24902210) (Zenodo'da arşivli). Atıf bilgisi [CITATION.cff](CITATION.cff) dosyasındadır.
 
 Düzeltmeler ve eksik kaynaklar memnuniyetle karşılanır. Sonraki sürümde eklerim ve bildireni anarım.
 

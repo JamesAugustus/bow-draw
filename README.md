@@ -4,7 +4,7 @@ Bow Draw is a counting question about Pascal's triangle. For every row k, add th
 
 [Türkçe](README_TR.md)
 
-> **Version 1.0 (23 November 2026).** Not yet reviewed by others. The uniqueness for even bases b ≥ 4 is measured, not proved.
+> **Version 1.1 (6 December 2026).** Not yet reviewed by others. Version 1.1 adds a written proof of the uniqueness and the depth for even bases b ≥ 4.
 
 ## Result and example
 
@@ -24,7 +24,7 @@ b      2    3     5     7     11     13     17     19
 n(b)   12   33   144   378   1419   2316   5118   7110
 ```
 
-In the papers I prove that n(b) is a solution for every base b ≥ 2. For every odd base and for base 2 a written proof shows that n(b) is a solution and the only one, so for prime bases no computer is needed. For the other even bases the existence proof is computer-assisted. For even bases b ≥ 4 I checked the uniqueness by counting for every b < 2000, but I have not proved it. The result is not a primality test and not a factoring method.
+In the papers I prove that n(b) is a solution for every base b ≥ 2. For every odd base and for base 2 a written proof shows that n(b) is a solution and the only one, so for prime bases no computer is needed. For the other even bases, version 1.1 adds a written proof of the same in [paper/BOW_DRAW_EVEN_EN.pdf](paper/BOW_DRAW_EVEN_EN.pdf). Before that the existence proof was computer-assisted and the uniqueness was only counted, for every b < 2000. The result is not a primality test and not a factoring method.
 
 ## FactorX, the language around it
 
@@ -46,6 +46,8 @@ Python 3.8 or later is enough for the main checks. No third-party packages are n
 python3 tests/check_small.py
 python3 tests/check_certificates.py
 python3 tests/check_proof_steps.py
+python3 tests/check_even_proof.py
+python3 tests/check_even_independent.py
 python3 tests/check_odd_existence.py
 python3 tests/check_primes.py
 python3 tests/check_composite.py
@@ -67,7 +69,7 @@ The graphics card scan needs Vulkan 1.2 with 64-bit shader integers and `glslc`.
 
 ## Files and terms
 
-- `paper/`: the Bow Draw paper for referees, in English (`BOW_DRAW_EN`) and Turkish (`BOW_DRAW_TR`), as PDF and Markdown.
+- `paper/`: the Bow Draw paper for referees, in English (`BOW_DRAW_EN`) and Turkish (`BOW_DRAW_TR`), as PDF and Markdown. The companion note on even bases, added in version 1.1, is next to it (`BOW_DRAW_EVEN_EN` and `BOW_DRAW_EVEN_TR`).
 - `full/`: FactorX, the full text with the language and my intuitions, in English (`FACTORX_EN`) and Turkish (`FACTORX_TR`).
 - `README_TR.md`: this page in Turkish.
 - `figures/`: the five figures, in English and in Turkish (suffix `_tr`).
@@ -80,11 +82,11 @@ The graphics card scan needs Vulkan 1.2 with 64-bit shader integers and `glslc`.
 
 If you use this work in a course, a talk, a paper or a program, please cite it like this:
 
-> James Augustus, "Bow Draw: where the carries of the central binomial coefficients catch up with the number of rows", version 1.0, 2026, doi:10.5281/zenodo.24451375.
+> James Augustus, "Bow Draw: where the carries of the central binomial coefficients catch up with the number of rows", version 1.1, 2026, doi:10.5281/zenodo.24902210.
 
 > James Augustus, "FactorX: the universe language of numbers and its main example, Bow Draw", 2026, ORCID 0009-0002-7286-7730.
 
-Repository: https://github.com/JamesAugustus/bow-draw · DOI: [10.5281/zenodo.24451375](https://doi.org/10.5281/zenodo.24451375) (archived on Zenodo). Citation metadata is in [CITATION.cff](CITATION.cff).
+Repository: https://github.com/JamesAugustus/bow-draw · DOI: [10.5281/zenodo.24902210](https://doi.org/10.5281/zenodo.24902210) (archived on Zenodo). Citation metadata is in [CITATION.cff](CITATION.cff).
 
 Corrections and missing references are welcome. I will add them in the next version and name the person who reported them.
 
