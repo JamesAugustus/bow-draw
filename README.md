@@ -5,6 +5,8 @@ Bow Draw is a counting question about Pascal's triangle. For every row k, add th
 [Türkçe](README_TR.md)
 
 > **Version 1.1 (6 December 2026).** Not yet reviewed by others. Version 1.1 adds a written proof of the uniqueness and the depth for even bases b ≥ 4.
+>
+> **Lean 4 (12 December 2026).** The formula, the uniqueness, the sign pattern and the depth are checked by the Lean 4 kernel for every base b ≥ 2 and every row. The files are in [lean/](lean/).
 
 ## Result and example
 
@@ -26,6 +28,12 @@ n(b)   12   33   144   378   1419   2316   5118   7110
 
 In the papers I prove that n(b) is a solution for every base b ≥ 2. For every odd base and for base 2 a written proof shows that n(b) is a solution and the only one, so for prime bases no computer is needed. For the other even bases, version 1.1 adds a written proof of the same in [paper/BOW_DRAW_EVEN_EN.pdf](paper/BOW_DRAW_EVEN_EN.pdf). Before that the existence proof was computer-assisted and the uniqueness was only counted, for every b < 2000. The result is not a primality test and not a factoring method.
 
+## Checked in Lean 4
+
+The statements of the papers are also written in Lean 4 and accepted by its kernel: n(b) is the only solution in every base b ≥ 2, the difference is negative before it and positive after it, the depth is as stated, and for a prime base the count equals the exponent of the prime in the product of the central binomial coefficients (Kummer's theorem). The list of proved statements, each with its card, is in [lean/PROVEN.md](lean/PROVEN.md). To check it yourself, run `lake exe cache get` and `lake build` in [lean/](lean/).
+
+![Bow Draw, one point in every base](lean/cards/01_one_point.png)
+
 ## FactorX, the language around it
 
 Bow Draw grew out of FactorX. FactorX describes numbers with three states: nothing (0), existence (1) and duality (two existences side by side, `11`). I call the written world of one base a universe, and a digit may be wide, larger than the base. In this language every number n ≥ 2 is the first pair `[1][1]` of the universe with base n − 1, and it appears in τ(n) − 1 universes, where τ(n) is the number of divisors. A prime is a number that appears in exactly one universe. For example 12 appears in five universes, as `[1][1]_11`, `[2][2]_5`, `[3][3]_3`, `[4][4]_2` and `[6][6]_1`. The prime 17 appears only as `[1][1]_16`. The content of these language results is classical (FactorX, Section 3.6); the language gives them one picture.
@@ -37,6 +45,7 @@ Bow Draw grew out of FactorX. FactorX describes numbers with three states: nothi
 3. The test record: [tests/RESULTS.md](tests/RESULTS.md), with the commands and their raw output.
 4. The programs, all in [tests/](tests/): Python in `tests/`, the C scans in [tests/c/](tests/c/) and the graphics card scan in [tests/gpu/](tests/gpu/).
 5. A demo for teaching: [demo/bow_draw_demo.html](demo/bow_draw_demo.html). One HTML file in English and Turkish. Download it and open it in a browser; it needs no installation and no network. Pick a base b, and the bow is drawn by the carries of that base and the arrow lands at n(b), computed with exact integers. `bow_draw_demo.html?selftest=1` prints its own check and ends with a summary line.
+6. The Lean 4 proof: [lean/](lean/). Start with [lean/PROVEN.md](lean/PROVEN.md), then the definitions in [lean/Bowdraw/Basic.lean](lean/Bowdraw/Basic.lean).
 
 ## How to run
 
@@ -75,6 +84,7 @@ The graphics card scan needs Vulkan 1.2 with 64-bit shader integers and `glslc`.
 - `figures/`: the five figures, in English and in Turkish (suffix `_tr`).
 - `demo/`: the teaching demo, one HTML file.
 - `tests/`: the programs (Python, C in `tests/c/`, Vulkan in `tests/gpu/`), the test record `tests/RESULTS.md` and the Mersenne results as a table, `tests/mersenne.csv`.
+- `lean/`: the Lean 4 proof, 13 files, with its own README, the list of proved statements `lean/PROVEN.md` and four cards in `lean/cards/`.
 - Licenses: all source code, the tests and the demo are covered by [MIT](LICENSE). The English and Turkish text, PDFs, figures, tables and citation metadata are covered by [CC BY 4.0](LICENSE-CC-BY-4.0). Copyright © 2026 James Augustus. Each license applies to its own materials. Each file falls under one of the two licenses; you do not choose between them.
 - [CITATION.cff](CITATION.cff): citation information.
 

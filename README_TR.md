@@ -5,6 +5,8 @@ Bow Draw, Pascal üçgeni üzerine bir sayma sorusudur. Her k satırı için ⌊
 [English](README.md)
 
 > **Sürüm 1.1 (6 Aralık 2026).** Henüz başkaları tarafından incelenmedi. Sürüm 1.1, b ≥ 4 çift tabanlarda teklik ve derinlik için yazılı bir kanıt ekler.
+>
+> **Lean 4 (12 Aralık 2026).** Formül, teklik, işaret ve derinlik her b ≥ 2 tabanı ve her satır için Lean 4 çekirdeğiyle denetlendi. Dosyalar [lean/](lean/) içindedir.
 
 ## Sonuç ve örnek
 
@@ -26,6 +28,12 @@ n(b)   12   33   144   378   1419   2316   5118   7110
 
 Makalelerde n(b)'nin her b ≥ 2 tabanında bir çözüm olduğunu kanıtlıyorum. Her tek tabanda ve 2 tabanında yazılı bir kanıt, n(b)'nin bir çözüm ve tek çözüm olduğunu gösteriyor; bu yüzden asal tabanlarda bilgisayar gerekmez. Öteki çift tabanlar için sürüm 1.1 aynısının yazılı kanıtını ekler, [paper/BOW_DRAW_EVEN_TR.pdf](paper/BOW_DRAW_EVEN_TR.pdf). Ondan önce varlık kanıtı bilgisayar destekliydi, teklik ise yalnız sayılmıştı, b < 2000 olan her tabanda. Sonuç bir asallık testi veya çarpanlara ayırma yöntemi değildir.
 
+## Lean 4 ile denetlendi
+
+Makalelerdeki ifadeler Lean 4 diliyle de yazıldı ve çekirdeği tarafından kabul edildi: n(b) her b ≥ 2 tabanında tek çözümdür, fark ondan önce eksi ve ondan sonra artıdır, derinlik yazıldığı gibidir ve asal tabanda sayım, asalın orta binom katsayılarının çarpımındaki üssüne eşittir (Kummer teoremi). Kanıtlanan ifadelerin listesi, her biri kartıyla, [lean/PROVEN.md](lean/PROVEN.md) içindedir (İngilizce). Kendiniz denetlemek için [lean/](lean/) içinde `lake exe cache get` ve `lake build` çalıştırın.
+
+![Bow Draw, her tabanda tek nokta](lean/cards/01_one_point.png)
+
 ## FactorX: içinde doğduğu dil
 
 Bow Draw, FactorX'in içinden çıktı. FactorX sayıları üç durumla anlatır: hiçlik (0), varlık (1) ve düallik (iki varlığın yan yana gelmesi, `11`). Bir tabanın yazı dünyasına evren diyorum. Bir hane tabandan büyük bir sayıyı da tutabilir; buna geniş hane diyorum. Bu dilde her n ≥ 2 sayısı, tabanı n − 1 olan evrenin ilk çifti `[1][1]`'dir ve τ(n) − 1 evrende görünür. Burada τ(n) bölen sayısıdır. Asal sayı, yalnız tek bir evrende görünen sayıdır. Örneğin 12 beş evrende görünür: `[1][1]_11`, `[2][2]_5`, `[3][3]_3`, `[4][4]_2` ve `[6][6]_1`. 17 asalı yalnız `[1][1]_16` olarak görünür. Bu dil sonuçlarının içeriği klasiktir (FactorX, Bölüm 3.6); dil onlara tek bir resim verir.
@@ -37,6 +45,7 @@ Bow Draw, FactorX'in içinden çıktı. FactorX sayıları üç durumla anlatır
 3. Test kaydı: [tests/RESULTS.md](tests/RESULTS.md). Komutlar ve ham çıktıları İngilizcedir.
 4. Programların hepsi [tests/](tests/) içindedir: Python `tests/` altında, C taramaları [tests/c/](tests/c/), ekran kartı taraması [tests/gpu/](tests/gpu/) altında.
 5. Öğretim için bir gösteri: [demo/bow_draw_demo.html](demo/bow_draw_demo.html). Türkçe ve İngilizce tek bir HTML dosyası. İndirip tarayıcıda açmak yeter; kurulum ve internet gerekmez. Bir b tabanı seçilir, yay o tabanın eldeleriyle gerilir ve ok tam sayılarla hesaplanan n(b)'ye düşer. `bow_draw_demo.html?selftest=1` kendi denetimini yazar ve bir özet satırıyla biter.
+6. Lean 4 kanıtı: [lean/](lean/). Önce [lean/PROVEN.md](lean/PROVEN.md), sonra [lean/Bowdraw/Basic.lean](lean/Bowdraw/Basic.lean) içindeki tanımlar.
 
 ## Nasıl çalıştırılır?
 
@@ -75,6 +84,7 @@ Ekran kartı taraması 64 bit gölgelendirici tam sayılarıyla Vulkan 1.2 ve `g
 - `figures/`: beş şekil, İngilizce ve Türkçe (`_tr` ekli).
 - `demo/`: öğretim gösterisi, tek bir HTML dosyası.
 - `tests/`: programlar (Python, C `tests/c/`, Vulkan `tests/gpu/`), test kaydı `tests/RESULTS.md` ve Mersenne sonuçlarının tablosu `tests/mersenne.csv`. Program çıktıları İngilizcedir.
+- `lean/`: Lean 4 kanıtı, 13 dosya, kendi README'si, kanıtlanan ifadelerin listesi `lean/PROVEN.md` ve `lean/cards/` içinde dört kart.
 - Lisanslar: bütün kaynak kod, testler ve gösteri [MIT](LICENSE) kapsamındadır. İngilizce ve Türkçe metin, PDF'ler, şekiller, tablolar ve atıf bilgisi [CC BY 4.0](LICENSE-CC-BY-4.0) kapsamındadır. Telif hakkı © 2026 James Augustus. Her lisans kendi malzemesine uygulanır. Bütün dosyalar için iki lisans arasında seçim sunulmaz.
 - [CITATION.cff](CITATION.cff): atıf bilgisi.
 
